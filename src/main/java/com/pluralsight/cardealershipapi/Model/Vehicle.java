@@ -20,6 +20,13 @@ public class Vehicle {
     private int odometer;
     private double price;
 
+
+    //many vehicles belong to one dealership
+    @ManyToOne
+    @JoinColumn(name = "dealership_id")
+    private Dealership dealership;
+
+
     public Vehicle() {
     }
 
