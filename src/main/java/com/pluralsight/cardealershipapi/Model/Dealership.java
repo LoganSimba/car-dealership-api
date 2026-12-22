@@ -1,7 +1,11 @@
 package com.pluralsight.cardealershipapi.Model;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "Dealerships")
@@ -15,6 +19,11 @@ public class Dealership {
     private String name;
     private String address;
     private String phone;
+
+    //one dealership has MANY vehicles
+    @OneToMany(mappedBy = "dealership")
+    @JsonIgnore
+    private List<Vehicle> inventory = new ArrayList<>();
 
 
     public Dealership() {
